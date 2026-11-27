@@ -1,0 +1,541 @@
+{
+  "course": {
+    "name": "Python 程式設計冒險島",
+    "en": "Python Programming Adventure Island",
+    "totalWeeks": 17
+  },
+  "weeks": [
+    {
+      "week": 1, "chapter": "Ch1", "building": "01",
+      "title": "認識 Python：軟體開發基礎與運算思維",
+      "objectives": ["說出程式與軟體開發的基本流程", "認識運算思維的四個步驟", "撰寫並執行第一個 print() 程式"],
+      "content": [
+        "## 什麼是程式？",
+        "程式是一連串交給電腦執行的指令。軟體開發通常經過「需求分析 → 設計 → 撰寫程式 → 測試 → 維護」五個階段，寫程式只是其中一步。",
+        "## 運算思維",
+        "- 拆解：把大問題切成小問題。",
+        "- 模式辨識：找出問題之間相似的地方。",
+        "- 抽象化：抓住重點、忽略不必要的細節。",
+        "- 演算法：寫出一步一步解決問題的流程。",
+        "## 第一個程式",
+        "`print()` 會把括號裡的內容顯示在螢幕上。文字要用引號包起來，數字和算式則可以直接放進去。",
+        "```print('Hello, Python!')\nprint(1 + 2)```"
+      ],
+      "example": "print('Hello, Python!')\nprint('歡迎來到 Python 啟航島')\nprint('1 + 2 =', 1 + 2)",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m01", "title": "第一個程式", "difficulty": 1,
+        "description": "使用 print() 輸出 Hello, Python!，接著再輸出一行你的暱稱。",
+        "starter": "# 任務：輸出 Hello, Python!\n# 再輸出一行你的暱稱\n",
+        "stdin": "",
+        "checks": [{ "type": "contains", "value": "Hello, Python!", "label": "輸出 Hello, Python!" }],
+        "hint": "文字要放在引號裡，例如 print('Hello, Python!')，注意逗號與驚嘆號。"
+      }
+    },
+    {
+      "week": 2, "chapter": "Ch1", "building": "01",
+      "title": "Python 簡介、特色、應用與環境安裝",
+      "objectives": ["說明 Python 的特色與應用領域", "完成 Python 與編輯器的安裝", "用 sys 模組確認 Python 版本"],
+      "content": [
+        "## Python 的特色",
+        "Python 由 Guido van Rossum 於 1991 年發表，語法接近英文、容易閱讀，可以跨平台執行，並擁有大量免費套件。",
+        "## 常見應用",
+        "- 資料分析與視覺化",
+        "- 人工智慧與機器學習",
+        "- 網頁後端與自動化腳本",
+        "- 物聯網與教育用途",
+        "## 安裝開發環境",
+        "- 到 python.org 下載安裝程式，安裝時勾選「Add python.exe to PATH」。",
+        "- 選一個編輯器：IDLE、VS Code 或 Jupyter Notebook。",
+        "- 在終端機輸入 `python --version` 確認安裝成功。",
+        "本平台的線上編輯器使用瀏覽器內的 Pyodide 執行 Python，不需要安裝就能練習；但正式開發仍建議在自己的電腦安裝。"
+      ],
+      "example": "import sys\nprint('Python 版本：', sys.version_info.major, '.', sys.version_info.minor)\nprint('執行平台：', sys.platform)",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m02", "title": "建立開發環境", "difficulty": 1,
+        "description": "匯入 sys 模組，輸出「Python 版本：」與主版本號（例如 Python 版本：3），確認執行環境可以運作。",
+        "starter": "import sys\n# 任務：輸出 Python 版本：主版本號\n",
+        "stdin": "",
+        "checks": [{ "type": "regex", "value": "Python 版本[：:]\\s*3", "label": "輸出「Python 版本：3」" }],
+        "hint": "sys.version_info.major 可以取得主版本號，例如 print('Python 版本：', sys.version_info.major)。"
+      }
+    },
+    {
+      "week": 3, "chapter": "Ch2", "building": "02",
+      "title": "變數命名、指派與基本資料型態",
+      "objectives": ["依照規則為變數命名", "使用 = 指派變數的值", "分辨 int、float、str、bool 四種基本型態"],
+      "content": [
+        "## 變數命名規則",
+        "- 只能用英文字母、數字與底線，而且不能以數字開頭。",
+        "- 大小寫不同：`Age` 和 `age` 是兩個變數。",
+        "- 不能使用保留字，例如 `if`、`class`、`for`。",
+        "- 建議用有意義的 snake_case 名稱，例如 `total_price`。",
+        "## 指派",
+        "`=` 是把右邊的值存進左邊的變數，不是數學上的等於。也可以一次指派多個變數：`x, y = 1, 2`。",
+        "## 基本資料型態",
+        "- int 整數：`18`",
+        "- float 浮點數：`172.5`",
+        "- str 字串：`'Python'`",
+        "- bool 布林值：`True`、`False`",
+        "用 `type()` 可以查詢資料的型態。"
+      ],
+      "example": "name = '小派'\nage = 18\nheight = 172.5\nis_student = True\nprint(type(name), type(age))\nprint(type(height), type(is_student))",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m03", "title": "資料分類", "difficulty": 1,
+        "description": "串列中有四筆資料，請用迴圈依序輸出每筆資料的型態名稱（每行一個：int、float、str、bool）。",
+        "starter": "values = [100, 3.14, 'Python', True]\nfor v in values:\n    # 任務：輸出 v 的型態名稱\n    pass\n",
+        "stdin": "",
+        "checks": [
+          { "type": "regex", "value": "^int$", "label": "輸出 int" },
+          { "type": "regex", "value": "^float$", "label": "輸出 float" },
+          { "type": "regex", "value": "^str$", "label": "輸出 str" },
+          { "type": "regex", "value": "^bool$", "label": "輸出 bool" }
+        ],
+        "hint": "type(v).__name__ 會得到型態名稱的字串，例如 'int'。"
+      }
+    },
+    {
+      "week": 4, "chapter": "Ch2", "building": "02",
+      "title": "格式化輸出、input 函式與資料型態轉換",
+      "objectives": ["使用 f-string 與 format() 格式化輸出", "使用 input() 取得使用者輸入", "使用 int()、float()、str() 轉換型態"],
+      "content": [
+        "## input() 取得輸入",
+        "`input()` 會等待使用者輸入，並且一律回傳字串。要做數學運算前，必須先轉換型態。",
+        "## 型態轉換",
+        "- `int('18')` → 18",
+        "- `float('3.5')` → 3.5",
+        "- `str(100)` → '100'",
+        "## 格式化輸出",
+        "f-string 在字串前加上 f，就能把變數放進大括號：`f'{name} 今年 {age} 歲'`。",
+        "`{:.2f}` 可以指定小數點後兩位，例如 `f'{3.14159:.2f}'` 會得到 3.14。",
+        "在本平台執行含有 input() 的程式時，請把測試資料寫在「輸入資料」欄位，每一行對應一次 input()。"
+      ],
+      "example": "name = input('請輸入姓名：')\nage = int(input('請輸入年齡：'))\nprint(f'你好，{name}！明年你就 {age + 1} 歲了。')\nprint('圓周率約為 {:.2f}'.format(3.14159))",
+      "exampleStdin": "小派\n18",
+      "video": "",
+      "mission": {
+        "id": "m04", "title": "互動自我介紹", "difficulty": 2,
+        "description": "讀入姓名與年齡兩筆資料，輸出「我是小明，今年18歲，明年19歲」這樣的句子。測試資料：小明、18。",
+        "starter": "name = input()\nage = input()\n# 任務：轉換年齡的型態，輸出自我介紹\n",
+        "stdin": "小明\n18",
+        "checks": [
+          { "type": "contains", "value": "小明", "label": "輸出姓名「小明」" },
+          { "type": "contains", "value": "19", "label": "正確計算明年 19 歲" }
+        ],
+        "hint": "input() 得到的是字串，要先用 int(age) 轉成整數才能 +1；可以用 f'我是{name}，今年{age}歲，明年{int(age) + 1}歲'。"
+      }
+    },
+    {
+      "week": 5, "chapter": "Ch3", "building": "03",
+      "title": "算術、指派、比較與邏輯運算子",
+      "objectives": ["使用七種算術運算子", "使用複合指派運算子", "寫出比較與邏輯運算式"],
+      "content": [
+        "## 算術運算子",
+        "- `+` 加、`-` 減、`*` 乘、`/` 除（結果為 float）",
+        "- `//` 整數除法、`%` 取餘數、`**` 次方",
+        "## 指派運算子",
+        "`total += 5` 等於 `total = total + 5`，同樣有 `-=`、`*=`、`/=` 等寫法。",
+        "## 比較運算子",
+        "`==`、`!=`、`>`、`<`、`>=`、`<=`，比較的結果是 True 或 False。",
+        "## 邏輯運算子",
+        "- `and`：兩邊都成立才是 True",
+        "- `or`：任一邊成立就是 True",
+        "- `not`：反轉真假"
+      ],
+      "example": "a, b = 17, 5\nprint(a + b, a - b, a * b, a / b)\nprint(a // b, a % b, a ** 2)\nprint(a > b and b > 0)\ntotal = 0\ntotal += a\nprint('total =', total)",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m05", "title": "智慧計算機", "difficulty": 2,
+        "description": "讀入兩個整數，依序輸出它們的和、差、積、商。測試資料：12、5。",
+        "starter": "a = int(input())\nb = int(input())\n# 任務：輸出 a+b、a-b、a*b、a/b\n",
+        "stdin": "12\n5",
+        "checks": [
+          { "type": "contains", "value": "17", "label": "和 = 17" },
+          { "type": "regex", "value": "(^|\\s)7(\\.0)?(\\s|$)", "label": "差 = 7" },
+          { "type": "contains", "value": "60", "label": "積 = 60" },
+          { "type": "contains", "value": "2.4", "label": "商 = 2.4" }
+        ],
+        "hint": "一個 print() 可以放多個值：print(a + b, a - b, a * b, a / b)。"
+      }
+    },
+    {
+      "week": 6, "chapter": "Ch3", "building": "03",
+      "title": "位元、位移運算子與運算子優先順序",
+      "objectives": ["用 bin()、hex() 觀察二進位與十六進位", "使用 &、|、^、~ 位元運算子", "使用 <<、>> 位移運算子並判斷運算子優先順序"],
+      "content": [
+        "## 數字的進位表示",
+        "`bin(45)` 得到 '0b101101'，`hex(45)` 得到 '0x2d'。整數也可以直接寫成 `0b1111` 或 `0xff`。",
+        "## 位元運算子",
+        "- `&` AND：兩個位元都是 1 才是 1",
+        "- `|` OR：任一位元是 1 就是 1",
+        "- `^` XOR：兩個位元不同才是 1",
+        "- `~` NOT：位元反轉",
+        "## 位移運算子",
+        "`n << 1` 等於乘以 2，`n >> 1` 等於整數除以 2。",
+        "## 優先順序（高 → 低）",
+        "`**` → 正負號 → `* / // %` → `+ -` → `<< >>` → `&` → `^` → `|` → 比較 → `not` → `and` → `or`。不確定時，用括號最清楚。"
+      ],
+      "example": "n = 45\nprint(bin(n), hex(n))\nprint(n & 0b1111, n | 2, n ^ 1)\nprint(n << 2, n >> 1)\nprint(2 + 3 * 4 ** 2)",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m06", "title": "二進位能源解碼", "difficulty": 2,
+        "description": "能源代碼 n = 45。請輸出 n 的二進位表示、n & 15、n << 2、n >> 1 四個結果。",
+        "starter": "n = 45\n# 任務：輸出 bin(n)、n & 15、n << 2、n >> 1\n",
+        "stdin": "",
+        "checks": [
+          { "type": "contains", "value": "101101", "label": "二進位 101101" },
+          { "type": "regex", "value": "\\b13\\b", "label": "n & 15 = 13" },
+          { "type": "contains", "value": "180", "label": "n << 2 = 180" },
+          { "type": "regex", "value": "\\b22\\b", "label": "n >> 1 = 22" }
+        ],
+        "hint": "print(bin(n), n & 15, n << 2, n >> 1) 一行就能完成。"
+      }
+    },
+    {
+      "week": 7, "chapter": "Ch4", "building": "04",
+      "title": "流程控制：決策結構與迴圈",
+      "objectives": ["使用 if／elif／else 撰寫決策結構", "使用 for 與 range() 撰寫計數迴圈", "使用 while、break、continue 控制迴圈"],
+      "content": [
+        "## 決策結構",
+        "`if` 後面接條件與冒號，下一行要縮排。可以用 `elif` 增加更多條件，`else` 處理其他情況。",
+        "## for 迴圈",
+        "`for i in range(1, 6):` 會讓 i 依序變成 1、2、3、4、5（不包含 6）。",
+        "## while 迴圈",
+        "`while` 在條件成立時重複執行，記得在迴圈裡改變條件，否則會變成無窮迴圈。",
+        "## 迴圈控制",
+        "- `break`：立刻跳出整個迴圈",
+        "- `continue`：跳過這一圈，進入下一圈",
+        "本平台會在程式執行超過時間限制時自動終止，避免無窮迴圈卡住畫面。"
+      ],
+      "example": "score = 78\nif score >= 90:\n    print('A')\nelif score >= 80:\n    print('B')\nelse:\n    print('繼續加油')\n\nfor i in range(1, 4):\n    print('第', i, '圈')\n\ncount = 3\nwhile count > 0:\n    print('倒數', count)\n    count -= 1",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m07", "title": "程式控制迷宮", "difficulty": 2,
+        "description": "讀入分數並輸出等級（90 以上 A、80 以上 B、70 以上 C、其他 D），格式為「等級：B」。接著用 for 迴圈輸出「第1步」到「第5步」。測試資料：85。",
+        "starter": "score = int(input())\n# 任務 1：用 if／elif／else 輸出「等級：?」\n\n# 任務 2：用 for 迴圈輸出 第1步 ~ 第5步\n",
+        "stdin": "85",
+        "checks": [
+          { "type": "regex", "value": "等級[：:]\\s*B", "label": "85 分輸出「等級：B」" },
+          { "type": "contains", "value": "第1步", "label": "輸出 第1步" },
+          { "type": "contains", "value": "第5步", "label": "輸出 第5步" }
+        ],
+        "hint": "用 f-string 才不會多出空白：print(f'第{i}步')；range(1, 6) 會產生 1 到 5。"
+      }
+    },
+    {
+      "week": 8, "chapter": "Ch5", "building": "05",
+      "title": "字元與字串：索引、切片與常用函數",
+      "objectives": ["使用索引取得字元", "使用切片取得子字串與反轉字串", "使用常用字串方法處理文字"],
+      "content": [
+        "## 索引",
+        "字串從 0 開始編號，`s[0]` 是第一個字元，`s[-1]` 是最後一個字元。",
+        "## 切片",
+        "`s[start:end:step]` 取出從 start 到 end（不含）的字元。`s[::-1]` 可以反轉整個字串。",
+        "## 常用方法",
+        "- `len(s)` 字串長度",
+        "- `s.upper()`、`s.lower()` 大小寫轉換",
+        "- `s.replace(a, b)` 取代文字",
+        "- `s.split(',')` 切割成串列，`','.join(list)` 合併成字串",
+        "- `s.find(x)`、`s.count(x)`、`s.strip()`",
+        "字串是不可變的，這些方法都會回傳新的字串。"
+      ],
+      "example": "s = 'Hello Python'\nprint(s[0], s[-1], s[6:])\nprint(s[::-1])\nprint(s.upper(), s.lower())\nprint(s.replace('Python', 'World'))\nprint(s.split(' '), len(s))",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m08", "title": "字串密碼破解", "difficulty": 2,
+        "description": "密文 secret = 'nohtyP olleH' 是把明文反轉後的結果。請輸出還原後的明文，再輸出明文的全大寫版本。",
+        "starter": "secret = 'nohtyP olleH'\n# 任務：反轉字串得到明文並輸出\n# 再輸出明文的全大寫\n",
+        "stdin": "",
+        "checks": [
+          { "type": "contains", "value": "Hello Python", "label": "還原明文 Hello Python" },
+          { "type": "contains", "value": "HELLO PYTHON", "label": "輸出 HELLO PYTHON" }
+        ],
+        "hint": "plain = secret[::-1] 可以反轉字串，再用 plain.upper() 轉大寫。"
+      }
+    },
+    {
+      "week": 9, "chapter": "期中", "building": "12",
+      "title": "期中考：Ch1–Ch5 能力挑戰",
+      "objectives": ["複習 Ch1–Ch5 的核心觀念", "綜合運用輸入、運算、流程控制與字串", "在時限內獨立完成程式"],
+      "content": [
+        "## 期中複習重點",
+        "- Ch1：print()、程式開發流程、運算思維",
+        "- Ch2：變數命名、資料型態、input() 與型態轉換、f-string",
+        "- Ch3：算術、比較、邏輯、位元運算子與優先順序",
+        "- Ch4：if／elif／else、for、while、break、continue",
+        "- Ch5：字串索引、切片與常用方法",
+        "## 應試建議",
+        "先讀懂題目要求的輸入與輸出格式，再分步驟完成。寫完一段就執行一次，比一次寫完再除錯容易。",
+        "本館不受島嶼解鎖限制，隨時可以從全島地圖傳送過來。"
+      ],
+      "example": "n = 4\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint('總和', total)\nprint('偶數' if n % 2 == 0 else '奇數')\nprint('review'[::-1])",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m09", "title": "期中能力挑戰", "difficulty": 3,
+        "description": "讀入正整數 n：(1) 輸出 1 加到 n 的總和；(2) 判斷 n 是奇數或偶數並輸出「奇數」或「偶數」；(3) 輸出字串 'midterm' 反轉後的結果。測試資料：5。",
+        "starter": "n = int(input())\n# (1) 輸出 1 + 2 + ... + n\n\n# (2) 輸出 奇數 或 偶數\n\n# (3) 輸出 'midterm' 反轉的結果\n",
+        "stdin": "5",
+        "checks": [
+          { "type": "regex", "value": "\\b15\\b", "label": "總和 15" },
+          { "type": "contains", "value": "奇數", "label": "判斷為奇數" },
+          { "type": "contains", "value": "mretdim", "label": "反轉得到 mretdim" }
+        ],
+        "hint": "總和可用 for 迴圈累加或 sum(range(1, n + 1))；n % 2 == 1 代表奇數；字串反轉用 [::-1]。"
+      }
+    },
+    {
+      "week": 10, "chapter": "Ch6", "building": "06",
+      "title": "容器資料型別：list 與 tuple",
+      "objectives": ["建立與存取 list", "使用 append、insert、remove、pop、sort 修改 list", "認識 tuple 的不可變特性與解包"],
+      "content": [
+        "## list 串列",
+        "用中括號建立：`items = ['筆記本', '原子筆']`。可以用索引與切片存取，也能修改內容。",
+        "## 常用操作",
+        "- `items.append(x)` 加到最後；`items.insert(i, x)` 插入指定位置",
+        "- `items.remove(x)` 刪除指定值；`items.pop()` 取出最後一個",
+        "- `items.sort()` 排序；`len(items)` 取得數量；`x in items` 判斷是否存在",
+        "## tuple 元組",
+        "用小括號建立：`point = (3, 5)`。tuple 建立後不能修改，適合存放不會變的資料。",
+        "解包：`x, y = point` 會把 3 和 5 分別存進 x 和 y。"
+      ],
+      "example": "items = ['筆記本', '原子筆']\nitems.append('橡皮擦')\nitems.insert(0, '鉛筆')\nprint(items, len(items))\nitems.remove('原子筆')\nprint(items)\npoint = (3, 5)\nx, y = point\nprint(x, y)",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m10", "title": "商品庫存管理", "difficulty": 2,
+        "description": "庫存清單 products 目前有筆記本與原子筆。請新增「橡皮擦」，輸出整份清單，再輸出「數量：3」。",
+        "starter": "products = ['筆記本', '原子筆']\n# 任務：新增 橡皮擦\n\n# 輸出清單與「數量：?」\n",
+        "stdin": "",
+        "checks": [
+          { "type": "contains", "value": "橡皮擦", "label": "清單包含橡皮擦" },
+          { "type": "regex", "value": "數量[：:]\\s*3", "label": "輸出「數量：3」" }
+        ],
+        "hint": "products.append('橡皮擦')，再用 print('數量：', len(products))。"
+      }
+    },
+    {
+      "week": 11, "chapter": "Ch6", "building": "06",
+      "title": "容器資料型別：dict 與 set",
+      "objectives": ["使用 dict 儲存鍵值對", "使用 get()、items() 查詢與走訪 dict", "使用 set 去除重複並做集合運算"],
+      "content": [
+        "## dict 字典",
+        "用大括號存放「鍵：值」：`price = {'筆記本': 35, '原子筆': 15}`，用 `price['原子筆']` 取值。",
+        "## 常用操作",
+        "- `price['橡皮擦'] = 10` 新增或修改",
+        "- `price.get(key, 預設值)` 找不到鍵時不會出錯",
+        "- `price.keys()`、`price.values()`、`price.items()` 走訪內容",
+        "- `del price[key]` 刪除",
+        "## set 集合",
+        "set 會自動去除重複資料：`{1, 2, 2, 3}` 只剩 3 個元素。",
+        "集合運算：`a & b` 交集、`a | b` 聯集、`a - b` 差集。"
+      ],
+      "example": "price = {'筆記本': 35, '原子筆': 15}\nprice['橡皮擦'] = 10\nfor name, p in price.items():\n    print(name, p)\nprint(price.get('尺', '查無商品'))\na = {'文具', '書籍'}\nb = {'書籍', '3C'}\nprint(a & b, a | b, a - b)",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m11", "title": "商品資料查詢", "difficulty": 2,
+        "description": "建立商品價格字典（筆記本 35、原子筆 15、橡皮擦 10）。讀入商品名稱後輸出價格；如果查不到，輸出「查無商品」。測試資料：原子筆。",
+        "starter": "price = {'筆記本': 35, '原子筆': 15, '橡皮擦': 10}\nname = input()\n# 任務：輸出 name 的價格，查不到時輸出「查無商品」\n",
+        "stdin": "原子筆",
+        "checks": [{ "type": "regex", "value": "\\b15\\b", "label": "原子筆價格 15" }],
+        "hint": "print(price.get(name, '查無商品')) 一行就能處理查得到與查不到兩種情況。"
+      }
+    },
+    {
+      "week": 12, "chapter": "Ch7", "building": "07",
+      "title": "函數：定義、變數範圍與遞迴",
+      "objectives": ["使用 def 定義函數、參數與回傳值", "分辨區域變數與全域變數", "使用遞迴解決問題"],
+      "content": [
+        "## 定義函數",
+        "`def 函數名稱(參數):` 開頭，函數內容要縮排，用 `return` 回傳結果。參數可以有預設值：`def area(w, h=1):`。",
+        "## 變數範圍",
+        "函數內建立的變數是區域變數，離開函數就消失。若要在函數內修改全域變數，需要先宣告 `global`。",
+        "## 遞迴",
+        "函數呼叫自己就是遞迴。遞迴一定要有「終止條件」，否則會無限呼叫下去。",
+        "```def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)```"
+      ],
+      "example": "def area(w, h=1):\n    return w * h\n\nprint(area(3, 4), area(5))\n\ncount = 0\ndef add():\n    global count\n    count += 1\n\nadd()\nprint('count =', count)\n\ndef fact(n):\n    return 1 if n <= 1 else n * fact(n - 1)\n\nprint('5! =', fact(5))",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m12", "title": "自動化函數", "difficulty": 3,
+        "description": "定義遞迴函數 fact(n) 計算階乘，以及函數 area(w, h) 計算長方形面積。輸出「5! = 120」與「面積 = 12」（area(3, 4)）。",
+        "starter": "def fact(n):\n    # 任務：用遞迴計算 n!\n    pass\n\ndef area(w, h):\n    # 任務：回傳面積\n    pass\n\nprint('5! =', fact(5))\nprint('面積 =', area(3, 4))\n",
+        "stdin": "",
+        "checks": [
+          { "type": "regex", "value": "5!\\s*=\\s*120", "label": "5! = 120" },
+          { "type": "regex", "value": "面積\\s*=\\s*12\\b", "label": "面積 = 12" }
+        ],
+        "hint": "fact 的終止條件是 n <= 1 時回傳 1，否則回傳 n * fact(n - 1)；area 回傳 w * h。"
+      }
+    },
+    {
+      "week": 13, "chapter": "Ch7", "building": "07",
+      "title": "實用內建函數",
+      "objectives": ["使用 len、max、min、sum、round 統計資料", "使用 sorted、enumerate、zip 整理資料", "認識 map、filter 與 lambda"],
+      "content": [
+        "## 統計類",
+        "`len()`、`max()`、`min()`、`sum()`、`abs()`、`round(x, 位數)`。",
+        "## 整理類",
+        "- `sorted(data, reverse=True)` 回傳排序後的新串列",
+        "- `enumerate(data, 1)` 同時取得編號與資料",
+        "- `zip(names, scores)` 把兩個串列配對",
+        "## 函數式工具",
+        "`map(函數, 資料)` 對每筆資料套用函數；`filter(函數, 資料)` 留下符合條件的資料；`lambda x: x * 2` 可以快速寫出小函數。"
+      ],
+      "example": "scores = [78, 92, 65, 88, 95]\nprint(max(scores), min(scores), sum(scores))\nprint(round(sum(scores) / len(scores), 1))\nprint(sorted(scores, reverse=True))\nfor i, s in enumerate(scores, 1):\n    print(i, s)\nprint(list(filter(lambda s: s >= 80, scores)))",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m13", "title": "資料統計分析", "difficulty": 2,
+        "description": "成績串列 scores = [78, 92, 65, 88, 95]，請使用內建函數輸出最高分、最低分與平均（四捨五入到小數第一位）。",
+        "starter": "scores = [78, 92, 65, 88, 95]\n# 任務：輸出最高分、最低分、平均\n",
+        "stdin": "",
+        "checks": [
+          { "type": "regex", "value": "\\b95\\b", "label": "最高分 95" },
+          { "type": "regex", "value": "\\b65\\b", "label": "最低分 65" },
+          { "type": "contains", "value": "83.6", "label": "平均 83.6" }
+        ],
+        "hint": "max(scores)、min(scores)、round(sum(scores) / len(scores), 1)。"
+      }
+    },
+    {
+      "week": 14, "chapter": "Ch8", "building": "08",
+      "title": "模組：內建模組與第三方套件",
+      "objectives": ["使用 import、from…import、as 匯入模組", "使用 math、random、datetime 等內建模組", "認識 pip 與第三方套件"],
+      "content": [
+        "## 匯入模組",
+        "- `import math` 之後用 `math.sqrt(16)`",
+        "- `from math import sqrt` 之後直接用 `sqrt(16)`",
+        "- `import numpy as np` 用 np 當作別名",
+        "## 常用內建模組",
+        "- math：數學函數與常數，例如 `math.pi`、`math.ceil()`",
+        "- random：亂數，例如 `random.randint(1, 6)`",
+        "- datetime：日期時間",
+        "- os：作業系統與檔案路徑",
+        "## 第三方套件",
+        "在自己的電腦用 `pip install 套件名稱` 安裝，例如 requests、numpy、pandas。瀏覽器版 Pyodide 只支援部分套件，需另外測試。",
+        "## 自訂模組",
+        "把函數寫在 `tools.py`，其他程式就能用 `import tools` 重複使用。"
+      ],
+      "example": "import math\nimport random\nfrom datetime import date\n\nprint(math.sqrt(144), round(math.pi, 2))\nrandom.seed(1)\nprint(random.randint(1, 6))\nprint(date(2026, 1, 1).isoformat())",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m14", "title": "模組工具組裝", "difficulty": 2,
+        "description": "匯入 math 模組，輸出 144 的平方根、圓周率四捨五入到小數第二位、以及 math.ceil(4.2) 的結果。",
+        "starter": "import math\n# 任務：輸出 math.sqrt(144)、round(math.pi, 2)、math.ceil(4.2)\n",
+        "stdin": "",
+        "checks": [
+          { "type": "contains", "value": "12.0", "label": "平方根 12.0" },
+          { "type": "contains", "value": "3.14", "label": "圓周率 3.14" },
+          { "type": "regex", "value": "(^|\\s)5(\\s|$)", "label": "ceil(4.2) = 5" }
+        ],
+        "hint": "print(math.sqrt(144), round(math.pi, 2), math.ceil(4.2))。"
+      }
+    },
+    {
+      "week": 15, "chapter": "Ch9", "building": "09",
+      "title": "疑難排解與例外處理",
+      "objectives": ["分辨語法錯誤與執行期錯誤", "讀懂常見錯誤類型與 Traceback", "使用 try／except／else／finally 處理例外"],
+      "content": [
+        "## 兩種錯誤",
+        "語法錯誤（SyntaxError、IndentationError）在執行前就會被發現；執行期錯誤則是程式跑到一半才發生。",
+        "## 常見錯誤類型",
+        "- NameError：使用了沒有定義的變數",
+        "- TypeError：型態不對，例如 '3' + 4",
+        "- ValueError：值不對，例如 int('abc')",
+        "- ZeroDivisionError：除以 0",
+        "- IndexError、KeyError：索引或鍵不存在",
+        "## 例外處理",
+        "```try:\n    n = int(text)\nexcept ValueError:\n    print('輸入錯誤')\nelse:\n    print('成功')\nfinally:\n    print('結束')```",
+        "## 除錯技巧",
+        "先讀 Traceback 最後一行的錯誤類型與訊息，再往上找出錯的行號；必要時用 print() 印出變數值。"
+      ],
+      "example": "try:\n    n = int('abc')\nexcept ValueError as e:\n    print('轉換失敗：', e)\nfinally:\n    print('檢查結束')\n\ntry:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print('不能除以 0')",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m15", "title": "程式除錯救援", "difficulty": 3,
+        "description": "下面的程式遇到非數字輸入就會當機。請加上例外處理：輸入不是數字時輸出「輸入錯誤」，輸入 0 時輸出「不能除以0」。測試資料：abc。",
+        "starter": "text = input()\nnum = int(text)\nprint('結果：', 100 / num)\n",
+        "stdin": "abc",
+        "checks": [{ "type": "contains", "value": "輸入錯誤", "label": "非數字輸入時輸出「輸入錯誤」" }],
+        "hint": "把會出錯的程式放進 try:，再用 except ValueError: 與 except ZeroDivisionError: 分別處理。"
+      }
+    },
+    {
+      "week": 16, "chapter": "Ch10", "building": "10",
+      "title": "檔案輸入與輸出：讀取與寫入",
+      "objectives": ["使用 open() 與 r、w、a 模式開啟檔案", "使用 with 自動關閉檔案", "讀取與寫入文字檔"],
+      "content": [
+        "## 開啟模式",
+        "- `'r'` 讀取（預設）",
+        "- `'w'` 寫入，會覆蓋原本內容",
+        "- `'a'` 附加到檔案最後",
+        "## with 敘述",
+        "`with open('notes.txt', 'w', encoding='utf-8') as f:` 區塊結束時會自動關閉檔案，避免資料遺失。中文檔案建議指定 `encoding='utf-8'`。",
+        "## 讀寫方法",
+        "- `f.write(text)` 寫入字串",
+        "- `f.read()` 讀取全部；`f.readline()` 讀一行；`f.readlines()` 讀成串列",
+        "- `for line in f:` 逐行讀取",
+        "瀏覽器版的檔案存在暫時的虛擬檔案系統，重新整理頁面後就會消失。"
+      ],
+      "example": "with open('notes.txt', 'w', encoding='utf-8') as f:\n    f.write('第一行\\n第二行\\n')\n\nwith open('notes.txt', 'a', encoding='utf-8') as f:\n    f.write('第三行\\n')\n\nwith open('notes.txt', encoding='utf-8') as f:\n    for line in f:\n        print(line.strip())",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m16", "title": "檔案管理程式", "difficulty": 3,
+        "description": "把三行文字（其中一行包含 Python）寫入 notes.txt，再讀回檔案，輸出每一行內容，最後輸出「共 3 行」。",
+        "starter": "lines = ['我在學 Python', '今天練習檔案讀寫', '明天繼續加油']\n# 任務 1：把 lines 寫入 notes.txt（每筆一行）\n\n# 任務 2：讀回檔案、輸出每一行，最後輸出「共 3 行」\n",
+        "stdin": "",
+        "checks": [
+          { "type": "contains", "value": "Python", "label": "讀回的內容包含 Python" },
+          { "type": "regex", "value": "共\\s*3\\s*行", "label": "輸出「共 3 行」" }
+        ],
+        "hint": "寫入：for s in lines: f.write(s + '\\n')；讀取：data = f.readlines()，再用 len(data) 算行數。"
+      }
+    },
+    {
+      "week": 17, "chapter": "綜合", "building": "11",
+      "title": "綜合練習與期末複習",
+      "objectives": ["整合輸入、容器、函數與例外處理", "規劃並完成一個小型程式專題", "複習 Ch1–Ch10 重點"],
+      "content": [
+        "## 專題開發步驟",
+        "- 定義問題：程式要輸入什麼、輸出什麼？",
+        "- 拆解功能：每個功能寫成一個函數。",
+        "- 選擇資料結構：list、dict 還是 set？",
+        "- 加上例外處理，讓錯誤輸入不會讓程式當機。",
+        "- 測試：用不同的測試資料驗證結果。",
+        "## 專題點子",
+        "成績管理系統、記帳本、單字測驗、庫存管理、猜數字遊戲。",
+        "## 期末複習",
+        "回到各大樓重新挑戰章節測驗，查看「學習紀錄」找出還沒完成的任務。"
+      ],
+      "example": "def average(nums):\n    return sum(nums) / len(nums)\n\nscores = []\nfor text in ['80', '九十', '70']:\n    try:\n        scores.append(int(text))\n    except ValueError:\n        print('略過錯誤資料：', text)\n\nprint('平均：', average(scores))\nprint('最高：', max(scores))",
+      "exampleStdin": "",
+      "video": "",
+      "mission": {
+        "id": "m17", "title": "綜合程式專題", "difficulty": 3,
+        "description": "成績管理小程式：先讀入人數 n，再讀入 n 筆成績。請寫一個函數計算平均，輸出「平均：80.0」與「最高：90」。測試資料：3、80、90、70。",
+        "starter": "def average(nums):\n    # 任務：回傳平均\n    pass\n\nn = int(input())\nscores = []\n# 任務：讀入 n 筆成績存進 scores\n\n# 輸出「平均：?」與「最高：?」\n",
+        "stdin": "3\n80\n90\n70",
+        "checks": [
+          { "type": "regex", "value": "平均[：:]\\s*80(\\.0)?\\b", "label": "平均：80.0" },
+          { "type": "regex", "value": "最高[：:]\\s*90\\b", "label": "最高：90" }
+        ],
+        "hint": "for i in range(n): scores.append(int(input()))；average 回傳 sum(nums) / len(nums)。"
+      }
+    }
+  ]
+}

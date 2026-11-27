@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#2f80ed" />
+    <title>Python 程式設計 3D 課程島</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f80ed'/%3E%3Cpath d='M14 40 L32 14 L50 40 Z' fill='%2327ae60'/%3E%3Crect x='10' y='40' width='44' height='10' rx='4' fill='%23f2d49b'/%3E%3C/svg%3E" />
+    <!--
+      不經 Vite 直接以靜態伺服器開啟時，透過 import map 從 CDN 載入 Three.js。
+      使用 Vite 開發或建置時，會改用 node_modules 中的 three，這段 import map 不會被使用。
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-root"></div>
+
+      <header id="topbar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">🏝️</span>
+          <div class="brand-text">
+            <div class="course-name" id="course-name">Python 程式設計冒險島</div>
+            <div class="course-sub">Python Programming Adventure Island</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat" title="已完成大樓"><span aria-hidden="true">🏢</span><b id="stat-buildings">0/12</b><small>完成棟數</small></div>
+          <div class="stat" title="經驗值"><span aria-hidden="true">⭐</span><b id="stat-xp">0</b><small>XP</small></div>
+          <div class="stat hide-sm" title="徽章"><span aria-hidden="true">🏅</span><b id="stat-badges">0/4</b><small>徽章</small></div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-home" class="top-btn" title="回到啟航島起點"><span aria-hidden="true">🏠</span><em>首頁</em></button>
+          <button id="btn-menu" class="top-btn" title="選單"><span aria-hidden="true">☰</span><em>選單</em></button>
+        </div>
+      </header>
+
+      <div id="location-chip"></div>
+
+      <nav id="bottombar">
+        <button data-action="tour"><span aria-hidden="true">🧭</span><em>開始導覽</em></button>
+        <button data-action="avatar"><span aria-hidden="true">🧑‍🎓</span><em>我的角色</em></button>
+        <button data-action="missions"><span aria-hidden="true">📜</span><em>任務</em></button>
+        <button data-action="achievements"><span aria-hidden="true">🏆</span><em>成就</em></button>
+        <button data-action="map"><span aria-hidden="true">🗺️</span><em>全島地圖</em></button>
+      </nav>
+
+      <button id="prompt" class="hidden" type="button"></button>
+      <div id="dialog" class="hidden"></div>
+      <div id="tour-caption" class="hidden"></div>
+
+      <div id="joystick" class="hidden"><div class="joy-base"><div class="joy-knob"></div></div></div>
+      <div id="touch-buttons" class="hidden">
+        <button id="btn-jump" type="button" aria-label="跳躍">跳</button>
+        <button id="btn-interact" type="button" aria-label="互動">E</button>
+      </div>
+
+      <div id="toasts" aria-live="polite"></div>
+      <div id="modal-root"></div>
+
+      <div id="loading">
+        <div class="loading-card">
+          <div class="spinner"></div>
+          <div class="loading-title">Python 程式設計 3D 課程島</div>
+          <div id="loading-text">正在建造島嶼…</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

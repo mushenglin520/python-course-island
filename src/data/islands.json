@@ -1,0 +1,94 @@
+[
+  {
+    "id": "A",
+    "order": 1,
+    "name": "Python 啟航島",
+    "en": "Python Launch Island",
+    "color": "#2f80ed",
+    "colorName": "科技藍",
+    "position": [-60, -60],
+    "range": "01–03",
+    "badge": "Python 初學者",
+    "npc": {
+      "id": "guide",
+      "name": "小派・AI 導覽員",
+      "kind": "human",
+      "look": { "hair": "ponytail", "hairColor": "#2e86de", "skin": "#ffe0c7", "outfit": "starter", "glasses": true, "hat": false, "backpack": false },
+      "lines": [
+        "歡迎來到 Python 程式設計冒險島！我是 AI 導覽員小派。",
+        "這裡有四座島、十二棟主題大樓，對應十七週的課程任務。",
+        "WASD 或方向鍵移動，Shift 跑步，Space 跳躍；靠近大樓入口按 E 進入學習。",
+        "按 M 打開全島地圖，可以快速傳送到已解鎖的大樓。",
+        "讀完一座島三棟大樓的全部章節，就會解鎖下一座島。第 9 週的評量館隨時都能傳送喔！"
+      ]
+    }
+  },
+  {
+    "id": "B",
+    "order": 2,
+    "name": "邏輯探索島",
+    "en": "Logic Explorer Island",
+    "color": "#f2994a",
+    "colorName": "活力橘",
+    "position": [60, -60],
+    "range": "04–06",
+    "badge": "邏輯冒險家",
+    "npc": {
+      "id": "logic-engineer",
+      "name": "邏輯工程師・阿哲",
+      "kind": "human",
+      "look": { "hair": "spiky", "hairColor": "#5b3a29", "skin": "#e8b38a", "outfit": "engineer", "glasses": false, "hat": true, "backpack": false },
+      "lines": [
+        "我是邏輯工程師阿哲，專門設計會思考的程式。",
+        "if／elif／else 讓程式做決定，for 和 while 讓程式重複工作。",
+        "記得：Python 用縮排表示區塊，冒號後面的下一行要縮排四個空白。",
+        "字串和容器是整理資料的好工具，去倉儲中心看看 list、dict 的用法吧！"
+      ]
+    }
+  },
+  {
+    "id": "C",
+    "order": 3,
+    "name": "程式實力島",
+    "en": "Coding Power Island",
+    "color": "#9b51e0",
+    "colorName": "創新紫",
+    "position": [60, 60],
+    "range": "07–09",
+    "badge": "程式工程師",
+    "npc": {
+      "id": "debug-robot",
+      "name": "除錯機器人・Bug-0",
+      "kind": "robot",
+      "lines": [
+        "嗶嗶！我是除錯機器人 Bug-0，偵測到 Bug 了嗎？",
+        "看到錯誤訊息別緊張，先讀 Traceback 的最後一行，它會說出錯誤類型。",
+        "把重複的程式包成函數，再用模組把工具分門別類，程式就會越來越好維護。",
+        "用 try／except 接住可能出錯的地方，程式就不會突然當機。嗶！"
+      ]
+    }
+  },
+  {
+    "id": "D",
+    "order": 4,
+    "name": "專題挑戰島",
+    "en": "Project Challenge Island",
+    "color": "#27ae60",
+    "colorName": "智慧綠",
+    "position": [-60, 60],
+    "range": "10–12",
+    "badge": "Python 達人",
+    "npc": {
+      "id": "project-mentor",
+      "name": "專題指導員・Mia",
+      "kind": "human",
+      "look": { "hair": "long", "hairColor": "#a0522d", "skin": "#f6c9a4", "outfit": "casual", "glasses": true, "hat": false, "backpack": true },
+      "lines": [
+        "歡迎來到專題挑戰島，我是專題指導員 Mia。",
+        "檔案讀寫可以讓程式保存資料，下次執行還找得到。",
+        "綜合實戰中心會把十個章節串在一起，試著自己規劃一個小專題吧！",
+        "完成整座島的任務，就能拿到「Python 達人」徽章。"
+      ]
+    }
+  }
+]

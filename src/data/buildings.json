@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01", "island": "A", "name": "Python 啟蒙科技館", "chapter": "Ch1", "chapterTitle": "認識 Python",
+    "intro": "從軟體開發流程與運算思維出發，寫下你的第一行 Python 程式。",
+    "teacher": { "name": "科技館導師・藍博士", "hair": "short", "hairColor": "#e8e3da", "skin": "#f6c9a4", "outfit": "student", "glasses": true }
+  },
+  {
+    "id": "02", "island": "A", "name": "變數與資料實驗室", "chapter": "Ch2", "chapterTitle": "變數與資料型態",
+    "intro": "認識變數命名、資料型態、格式化輸出與 input()，讓程式能和使用者互動。",
+    "teacher": { "name": "實驗室導師・資料姊姊", "hair": "buns", "hairColor": "#1f1a17", "skin": "#ffe0c7", "outfit": "casual", "glasses": false }
+  },
+  {
+    "id": "03", "island": "A", "name": "運算子能源中心", "chapter": "Ch3", "chapterTitle": "運算子",
+    "intro": "算術、比較、邏輯、位元與位移運算子，以及運算子的優先順序。",
+    "teacher": { "name": "能源中心導師・電力哥", "hair": "spiky", "hairColor": "#d8b26e", "skin": "#e8b38a", "outfit": "engineer", "glasses": false }
+  },
+  {
+    "id": "04", "island": "B", "name": "流程控制迷宮館", "chapter": "Ch4", "chapterTitle": "流程控制",
+    "intro": "用決策結構與迴圈，帶著程式走出迷宮。",
+    "teacher": { "name": "迷宮館導師・路線長", "hair": "buzz", "hairColor": "#5b3a29", "skin": "#c98e62", "outfit": "engineer", "glasses": false }
+  },
+  {
+    "id": "05", "island": "B", "name": "字串密碼研究所", "chapter": "Ch5", "chapterTitle": "字元與字串",
+    "intro": "索引、切片與常用字串函數，破解藏在文字裡的密碼。",
+    "teacher": { "name": "研究所導師・密碼師", "hair": "long", "hairColor": "#1f1a17", "skin": "#f6c9a4", "outfit": "student", "glasses": true }
+  },
+  {
+    "id": "06", "island": "B", "name": "資料容器倉儲中心", "chapter": "Ch6", "chapterTitle": "容器資料型別",
+    "intro": "list、tuple、dict、set：選對容器，資料管理事半功倍。",
+    "teacher": { "name": "倉儲中心導師・庫存長", "hair": "curly", "hairColor": "#a0522d", "skin": "#e8b38a", "outfit": "casual", "glasses": false }
+  },
+  {
+    "id": "07", "island": "C", "name": "函數自動化工廠", "chapter": "Ch7", "chapterTitle": "函數",
+    "intro": "定義函數、變數範圍、遞迴與實用內建函數，把重複工作自動化。",
+    "teacher": { "name": "工廠導師・函數廠長", "hair": "short", "hairColor": "#5b3a29", "skin": "#c98e62", "outfit": "engineer", "glasses": true }
+  },
+  {
+    "id": "08", "island": "C", "name": "模組科技研發館", "chapter": "Ch8", "chapterTitle": "模組",
+    "intro": "使用內建模組與第三方套件，組裝屬於你的工具箱。",
+    "teacher": { "name": "研發館導師・模組研究員", "hair": "ponytail", "hairColor": "#8e44ad", "skin": "#ffe0c7", "outfit": "student", "glasses": true }
+  },
+  {
+    "id": "09", "island": "C", "name": "除錯維修基地", "chapter": "Ch9", "chapterTitle": "疑難排解與例外處理",
+    "intro": "讀懂錯誤訊息、使用 try／except，讓程式穩定不當機。",
+    "teacher": { "name": "維修基地導師・修修技師", "hair": "spiky", "hairColor": "#c0392b", "skin": "#f6c9a4", "outfit": "engineer", "glasses": false }
+  },
+  {
+    "id": "10", "island": "D", "name": "檔案資料中心", "chapter": "Ch10", "chapterTitle": "檔案輸入與輸出",
+    "intro": "開啟、讀取與寫入檔案，讓資料可以長久保存。",
+    "teacher": { "name": "資料中心導師・檔案管理員", "hair": "short", "hairColor": "#1f1a17", "skin": "#9c6644", "outfit": "student", "glasses": true }
+  },
+  {
+    "id": "11", "island": "D", "name": "Python 綜合實戰中心", "chapter": "綜合", "chapterTitle": "綜合練習",
+    "intro": "整合十個章節的知識，完成一個小型程式專題。",
+    "teacher": { "name": "實戰中心導師・專題教練", "hair": "curly", "hairColor": "#1f1a17", "skin": "#6b4429", "outfit": "casual", "glasses": false }
+  },
+  {
+    "id": "12", "island": "D", "name": "學習評量與榮耀館", "chapter": "評量", "chapterTitle": "學習評量",
+    "intro": "期中能力挑戰與學習成果檢核。本館不受島嶼解鎖限制，可隨時傳送。",
+    "teacher": { "name": "評量管理員・Judge", "hair": "buzz", "hairColor": "#e8e3da", "skin": "#e8b38a", "outfit": "student", "glasses": true }
+  }
+]

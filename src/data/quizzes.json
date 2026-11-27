@@ -1,0 +1,62 @@
+{
+  "01": [
+    { "q": "print('Hi') 的作用是什麼？", "options": ["把 Hi 存成檔案", "在螢幕上顯示 Hi", "刪除變數 Hi", "把 Hi 送到印表機"], "answer": 1, "explain": "print() 會把內容輸出到螢幕（標準輸出）。" },
+    { "q": "下列何者「不是」運算思維的步驟？", "options": ["拆解", "模式辨識", "硬體超頻", "演算法"], "answer": 2, "explain": "運算思維包含拆解、模式辨識、抽象化與演算法。" },
+    { "q": "Python 程式檔案常用的副檔名是？", "options": [".java", ".exe", ".pt", ".py"], "answer": 3, "explain": "Python 原始碼檔案使用 .py 副檔名。" }
+  ],
+  "02": [
+    { "q": "下列哪一個是合法的變數名稱？", "options": ["2name", "my_name", "my-name", "class"], "answer": 1, "explain": "不能以數字開頭、不能有減號，也不能使用保留字 class。" },
+    { "q": "input() 回傳的資料型態是？", "options": ["int", "float", "str", "bool"], "answer": 2, "explain": "input() 一律回傳字串，需要時再轉型。" },
+    { "q": "f'{3.14159:.2f}' 的結果是？", "options": ["3.14", "3.1", "3.142", "3"], "answer": 0, "explain": ".2f 代表保留兩位小數。" }
+  ],
+  "03": [
+    { "q": "17 // 5 的結果是？", "options": ["3.4", "2", "3", "85"], "answer": 2, "explain": "// 是整數除法，捨去小數部分。" },
+    { "q": "17 % 5 的結果是？", "options": ["2", "3", "3.4", "12"], "answer": 0, "explain": "% 取餘數：17 = 5 × 3 + 2。" },
+    { "q": "6 & 3 的結果是？", "options": ["7", "5", "18", "2"], "answer": 3, "explain": "110 & 011 = 010，也就是 2。" }
+  ],
+  "04": [
+    { "q": "range(1, 5) 會產生哪些數字？", "options": ["1, 2, 3, 4", "1, 2, 3, 4, 5", "0, 1, 2, 3, 4", "0 到 5"], "answer": 0, "explain": "range 不包含結束值 5。" },
+    { "q": "想要立刻跳出整個迴圈，應該使用？", "options": ["continue", "break", "pass", "return 0"], "answer": 1, "explain": "break 跳出迴圈；continue 只跳過本次。" },
+    { "q": "Python 用什麼來表示程式區塊？", "options": ["大括號", "begin／end", "縮排", "分號"], "answer": 2, "explain": "Python 以縮排區分程式區塊，建議使用四個空白。" }
+  ],
+  "05": [
+    { "q": "s = 'Python'，s[-1] 是？", "options": ["P", "n", "o", "發生錯誤"], "answer": 1, "explain": "負索引 -1 代表最後一個字元。" },
+    { "q": "s = 'Python'，s[1:4] 是？", "options": ["Pyt", "Pyth", "yth", "ytho"], "answer": 2, "explain": "切片取索引 1、2、3，不含 4。" },
+    { "q": "'a,b,c'.split(',') 的結果是？", "options": ["'abc'", "['a', 'b', 'c']", "('a', 'b', 'c')", "3"], "answer": 1, "explain": "split() 依分隔符號切成串列。" }
+  ],
+  "06": [
+    { "q": "tuple 和 list 最大的差別是？", "options": ["tuple 不能修改", "tuple 可以 append", "tuple 是鍵值對", "tuple 會自動去除重複"], "answer": 0, "explain": "tuple 建立後內容不可變。" },
+    { "q": "查詢 dict 中可能不存在的鍵，又不想發生錯誤，應該用？", "options": ["pop()", "index()", "keys()", "get()"], "answer": 3, "explain": "get(key, 預設值) 找不到時回傳預設值。" },
+    { "q": "len({1, 2, 2, 3}) 的結果是？", "options": ["4", "2", "3", "發生錯誤"], "answer": 2, "explain": "set 會自動去除重複的 2。" }
+  ],
+  "07": [
+    { "q": "函數要把結果交回呼叫端，使用哪個關鍵字？", "options": ["output", "return", "back", "send"], "answer": 1, "explain": "return 會結束函數並回傳值。" },
+    { "q": "在函數內修改全域變數，需要先宣告？", "options": ["global", "local", "static", "var"], "answer": 0, "explain": "使用 global 宣告後才能修改全域變數。" },
+    { "q": "sorted([3, 1, 2]) 的結果是？", "options": ["[3, 2, 1]", "[3, 1, 2]", "None", "[1, 2, 3]"], "answer": 3, "explain": "sorted() 預設由小到大，回傳新串列。" }
+  ],
+  "08": [
+    { "q": "只匯入 math 模組中的 sqrt，正確寫法是？", "options": ["import sqrt from math", "from math import sqrt", "include math.sqrt", "using math"], "answer": 1, "explain": "語法為 from 模組 import 名稱。" },
+    { "q": "安裝第三方套件常用的指令是？", "options": ["pip install 套件名稱", "python get 套件名稱", "npm install 套件名稱", "apt python 套件名稱"], "answer": 0, "explain": "pip 是 Python 的套件管理工具。" },
+    { "q": "import numpy as np 中的 np 是？", "options": ["函數", "版本號", "別名", "資料型態"], "answer": 2, "explain": "as 為模組取別名。" }
+  ],
+  "09": [
+    { "q": "int('abc') 會產生哪一種錯誤？", "options": ["TypeError", "NameError", "SyntaxError", "ValueError"], "answer": 3, "explain": "型態正確但值無法轉換，屬於 ValueError。" },
+    { "q": "無論是否發生例外都會執行的區塊是？", "options": ["else", "finally", "except", "raise"], "answer": 1, "explain": "finally 區塊一定會執行。" },
+    { "q": "執行 10 / 0 會發生？", "options": ["ZeroDivisionError", "得到 0", "得到 inf", "得到 None"], "answer": 0, "explain": "Python 不允許除以 0。" }
+  ],
+  "10": [
+    { "q": "要把資料附加到檔案最後，open() 應使用哪種模式？", "options": ["w", "r", "a", "x"], "answer": 2, "explain": "a（append）會附加在檔案最後，w 會覆蓋。" },
+    { "q": "使用 with open(...) as f: 的主要好處是？", "options": ["自動關閉檔案", "加快讀取速度", "自動加密", "自動壓縮"], "answer": 0, "explain": "離開 with 區塊時會自動關閉檔案。" },
+    { "q": "讀寫中文文字檔時，建議指定哪個編碼？", "options": ["ascii", "latin-1", "utf-8", "不用指定"], "answer": 2, "explain": "utf-8 可以正確處理中文。" }
+  ],
+  "11": [
+    { "q": "[x * 2 for x in range(3)] 的結果是？", "options": ["[2, 4, 6]", "[0, 2, 4]", "[0, 1, 2]", "[1, 2, 3]"], "answer": 1, "explain": "range(3) 是 0、1、2，各乘以 2。" },
+    { "q": "len({'a': 1, 'b': 2}) 的結果是？", "options": ["4", "1", "發生錯誤", "2"], "answer": 3, "explain": "len() 計算 dict 的鍵數量。" },
+    { "q": "要安全地把使用者輸入轉成整數，最好的做法是？", "options": ["直接 int(s)", "用 try／except ValueError 包住 int(s)", "使用 eval(s)", "使用 str(s)"], "answer": 1, "explain": "用例外處理接住錯誤輸入；eval 有安全風險。" }
+  ],
+  "12": [
+    { "q": "type(3.0) 的結果是？", "options": ["int", "double", "float", "str"], "answer": 2, "explain": "有小數點的數字是 float。" },
+    { "q": "'ab' * 3 的結果是？", "options": ["'ababab'", "'ab3'", "發生錯誤", "'aabbb'"], "answer": 0, "explain": "字串乘以整數會重複字串。" },
+    { "q": "bool('') 的結果是？", "options": ["True", "None", "發生錯誤", "False"], "answer": 3, "explain": "空字串的布林值為 False。" }
+  ]
+}
